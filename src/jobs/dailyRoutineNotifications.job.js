@@ -112,7 +112,8 @@ async function processPeriod(schedule, period, now, weeklyCalendar, today) {
     return { sent: 0, skipped: 1 };
   }
 
-  const copy = buildPushCopy(period, today);
+  const hasQuiz = Boolean(weeklyCalendar);
+  const copy = buildPushCopy(period, today, { hasQuiz });
   const title = `${config.pushAppName} — ${copy.title}`;
   const body = copy.body;
 
@@ -121,7 +122,14 @@ async function processPeriod(schedule, period, now, weeklyCalendar, today) {
     period,
     dateLocal,
     stepCount: String(copy.stepCount),
+    primaryType: copy.primaryType || '',
+    timezone: schedule.timezone,
+    scheduledTime: slot.time || '',
   };
+
+  if (copy.stepTypes?.length) {
+    data.stepTypes = copy.stepTypes.join(',');
+  }
 
   if (schedule.hairQuizSubmissionId) {
     data.hairQuizSubmissionId = String(schedule.hairQuizSubmissionId);
@@ -145,7 +153,12 @@ async function processPeriod(schedule, period, now, weeklyCalendar, today) {
       title,
       body,
       fcmMessageId: result.messageId,
-      meta: { stepCount: copy.stepCount },
+      meta: {
+        stepCount: copy.stepCount,
+        primaryType: copy.primaryType,
+        stepTypes: copy.stepTypes,
+        scheduledTime: slot.time,
+      },
     });
 
     if (created === false) {

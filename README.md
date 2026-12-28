@@ -61,11 +61,12 @@ Bind-mounts source for `npm run dev`. No `ports:` — only MongoDB and FCM outbo
 
 ## Send rules (daily routine)
 
-1. Slot enabled and `nextRunAtUtc <= now` (within grace window, local calendar day matches).
-2. User `isActive`, `notifications.treatmentReminders !== false`, has `fcmToken`.
-3. Copy from first step of `today.morning` / `today.evening` (same logic as API `docs/ROUTINE_NOTIFICATIONS.md`).
-4. **Dedup:** one send per user + period + local `dateLocal` (`NotificationDelivery` collection).
-5. After send/skip/fail, **`nextRunAtUtc`** is advanced with the same `nextDailyRunAt` math as the API.
+1. Each user’s **morning** and **evening** `HH:mm` in their **timezone** (`RoutineNotificationSchedule`) → `nextRunAtUtc` decides when the worker fires.
+2. At fire time, **today’s** steps come from their Hair Check `weeklyCalendar` (same weekday in that timezone).
+3. **Title + body** match step type — wash day, scalp mask, serum, micro-infusion, red light, pre-wash oil, supplement, etc. Multiple steps → primary action in the title; others in the body (`notificationCopy.service.js`).
+4. User `isActive`, `notifications.treatmentReminders !== false`, has `fcmToken`.
+5. **Dedup:** one send per user + period + local `dateLocal` (`NotificationDelivery`).
+6. After send/skip/fail, **`nextRunAtUtc`** advances via `nextDailyRunAt` (same as API).
 
 Invalid FCM tokens are cleared on the user document.
 

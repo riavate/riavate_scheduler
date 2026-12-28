@@ -79,27 +79,10 @@ async function loadWeeklyCalendar(schedule) {
   return null;
 }
 
-function buildPushCopy(period, today) {
-  const genericMorning = 'Start your morning routine';
-  const genericEvening = 'Start your evening routine';
+const { buildRoutineNotificationMessage } = require('./notificationCopy.service');
 
-  if (!today) {
-    return {
-      title: period === 'morning' ? 'Good morning' : 'Good evening',
-      body: period === 'morning' ? genericMorning : genericEvening,
-      stepCount: 0,
-    };
-  }
-
-  const slot = period === 'morning' ? today.morning : today.evening;
-  const body = slot.notifyLabel
-    || (period === 'morning' ? genericMorning : genericEvening);
-
-  return {
-    title: period === 'morning' ? 'Morning routine' : 'Evening routine',
-    body,
-    stepCount: slot.stepCount,
-  };
+function buildPushCopy(period, today, opts = {}) {
+  return buildRoutineNotificationMessage(period, today, opts);
 }
 
 module.exports = {
