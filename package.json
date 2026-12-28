@@ -1,0 +1,25 @@
+{
+  "name": "riavate-scheduler",
+  "version": "1.0.0",
+  "description": "Riavâte push scheduler — daily routine & weekly treatment reminders",
+  "main": "src/index.js",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "NODE_ENV=development node --watch src/index.js",
+    "start": "NODE_ENV=production node src/index.js",
+    "run-once": "NODE_ENV=development node src/cli/runOnce.js",
+    "ensure-indexes": "NODE_ENV=development node src/cli/ensureIndexes.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "firebase-admin": "^13.0.2",
+    "mongoose": "^8.9.3",
+    "pino": "^9.6.0"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.0.0"
+  }
+}

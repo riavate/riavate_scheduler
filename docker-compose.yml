@@ -1,0 +1,23 @@
+# Development only — background worker, no HTTP ports.
+#
+#   docker compose up --build
+#   docker compose up -d --build
+
+services:
+  scheduler:
+    container_name: riavate_scheduler_dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - env/.env.dev
+    environment:
+      NODE_ENV: development
+    volumes:
+      - .:/app
+      - scheduler_node_modules:/app/node_modules
+      - ./config/firebase/service-account.json:/app/config/firebase/service-account.json:ro
+
+volumes:
+  scheduler_node_modules:

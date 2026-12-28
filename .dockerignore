@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+env/.env.dev
+env/.env.prod
+.git
+.gitignore
+*.md
+!config/firebase/README.md
+.DS_Store
+config/firebase/service-account.json
+config/firebase/*-adminsdk-*.json
+secrets

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+
+# Environment — never commit (use env/.env.example)
+.env
+.env.*
+env/.env.dev
+env/.env.prod
+env/.env.local
+
+# Firebase Admin (FCM) — real keys only; example JSON stays tracked
+config/firebase/service-account.json
+config/firebase/*-adminsdk-*.json
+!config/firebase/service-account.example.json
+
+# Old / ad-hoc key locations
+src/*firebase*.json
+secrets/
+**/firebase-service-account.json
+
+# Docker local overrides (optional per-machine)
+docker-compose.override.yml
