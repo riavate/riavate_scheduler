@@ -4,8 +4,7 @@ Standalone worker for **push notifications**. Uses the **same MongoDB** as `riav
 
 | Job | Data | When |
 | --- | --- | --- |
-| Daily routine | `RoutineNotificationSchedule` + `HairQuizSubmission.analysis.weeklyCalendar` + `User.fcmToken` | Morning/evening `nextRunAtUtc` |
-| Weekly treatment | `Reminder` + `User` | Legacy weekly MI/treatment slot |
+| Daily routine | `RoutineNotificationSchedule` + `HairQuizSubmission.analysis.weeklyCalendar` + `User.fcmToken` | User’s saved morning/evening `nextRunAtUtc` |
 
 Backend API still owns schedule CRUD (`/api/v1/routine-notifications/schedule`). This service only **reads** schedules and **sends** FCM.
 

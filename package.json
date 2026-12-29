@@ -1,7 +1,7 @@
 {
   "name": "riavate-scheduler",
   "version": "1.0.0",
-  "description": "Riavâte push scheduler — daily routine & weekly treatment reminders",
+  "description": "Riavâte push scheduler — daily morning & evening routine reminders",
   "main": "src/index.js",
   "private": true,
   "engines": {

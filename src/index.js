@@ -3,9 +3,7 @@ const db = require('./db');
 const logger = require('./logger');
 const fcmService = require('./services/fcm.service');
 const { runDailyRoutineNotifications } = require('./jobs/dailyRoutineNotifications.job');
-const { runWeeklyTreatmentReminders } = require('./jobs/weeklyTreatmentReminder.job');
 const RoutineNotificationSchedule = require('./models/routineNotificationSchedule.model');
-const Reminder = require('./models/reminder.model');
 const { NotificationDelivery } = require('./models/notificationDelivery.model');
 
 let ticking = false;
@@ -14,7 +12,6 @@ let timer = null;
 async function ensureIndexes() {
   await Promise.all([
     RoutineNotificationSchedule.syncIndexes(),
-    Reminder.syncIndexes(),
     NotificationDelivery.syncIndexes(),
   ]);
 }
@@ -30,22 +27,12 @@ async function runTick() {
   const now = new Date();
 
   try {
-    const [daily, weekly] = await Promise.all([
-      runDailyRoutineNotifications(now),
-      runWeeklyTreatmentReminders(now),
-    ]);
+    const daily = await runDailyRoutineNotifications(now);
 
-    if (daily.sent || daily.failed || weekly.sent || weekly.failed || daily.checked) {
-      logger.info(
-        {
-          daily,
-          weekly,
-          ms: Date.now() - started,
-        },
-        'Tick complete',
-      );
+    if (daily.sent || daily.failed || daily.checked) {
+      logger.info({ daily, ms: Date.now() - started }, 'Tick complete');
     } else {
-      logger.debug({ daily, weekly, ms: Date.now() - started }, 'Tick idle');
+      logger.debug({ daily, ms: Date.now() - started }, 'Tick idle');
     }
   } catch (error) {
     logger.error({ err: error }, 'Tick failed');

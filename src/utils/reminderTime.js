@@ -93,23 +93,6 @@ function nextDailyRunAt(time, timeZone, now = new Date()) {
   return zonedTimeToUtc(date.year, date.month, date.day, hour, minute, timeZone);
 }
 
-function nextRunAt(day, time, timeZone, now = new Date()) {
-  const { hour, minute } = parseTime(time);
-  const nowParts = zonedParts(now, timeZone);
-  const todayIndex = WEEKDAYS.indexOf(nowParts.weekday);
-  const targetIndex = WEEKDAYS.indexOf(day);
-  let daysAhead = (targetIndex - todayIndex + 7) % 7;
-  const reminderMinutes = minutesOfDay(hour, minute);
-  const nowMinutes = minutesOfDay(nowParts.hour, nowParts.minute);
-
-  if (daysAhead === 0 && nowMinutes >= reminderMinutes) {
-    daysAhead = 7;
-  }
-
-  const date = addDays(nowParts.year, nowParts.month, nowParts.day, daysAhead);
-  return zonedTimeToUtc(date.year, date.month, date.day, hour, minute, timeZone);
-}
-
 function localDateKey(timeZone, now = new Date()) {
   const parts = zonedParts(now, timeZone);
   const pad = (n) => String(n).padStart(2, '0');
@@ -129,7 +112,6 @@ module.exports = {
   WEEKDAYS,
   zonedParts,
   nextDailyRunAt,
-  nextRunAt,
   localDateKey,
   localDateKeyForInstant,
   weekdayIndexInZone,
