@@ -25,15 +25,18 @@ const userSchema = new mongoose.Schema(
       default: () => ({}),
     },
     isActive: { type: Boolean, default: true },
+    /** Same collection as API — match backend select:false so +fcmToken works if used. */
     fcmToken: {
       type: String,
       default: null,
       maxlength: 4096,
+      select: false,
     },
     platform: {
       type: String,
       enum: ['ios', 'android', null],
       default: null,
+      select: false,
     },
   },
   { timestamps: true },

@@ -96,7 +96,9 @@ async function processPeriod(schedule, period, now, weeklyCalendar, today) {
     return { sent: 0, skipped: 1 };
   }
 
-  const user = await User.findById(userId).select('+fcmToken name notifications isActive').lean();
+  const user = await User.findById(userId)
+    .select('+fcmToken +platform name notifications isActive email')
+    .lean();
   if (!user || user.isActive === false) {
     await skipAndAdvance(schedule, period, 'user_inactive', null, now);
     return { sent: 0, skipped: 1 };
